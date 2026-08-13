@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글 목록 (2/2) · gangnam-compare</title>
+  <meta name="description" content="gangnam-compare에 올라온 글 목록입니다.">
+  <link rel="canonical" href="https://magok-night-info.hardcoreroom.com/posts-2.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+ :root {
+ --bg-color: #0a0a0a;
+ --text-primary: #f5f5f7;
+ --text-secondary: #86868b;
+ --accent-gold: #d4af37;
+ --card-bg: #1d1d1f;
+ --border-color: #333333;
+ --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ }
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+ body {
+ background-color: var(--bg-color);
+ color: var(--text-primary);
+ font-family: var(--font-main);
+ line-height: 1.6;
+ -webkit-font-smoothing: antialiased;
+ }
+ .container {
+ max-width: 980px;
+ margin: 0 auto;
+ padding: 0 20px;
+ }
+ /* Navigation */
+ nav {
+ padding: 20px 0;
+ border-bottom: 1px solid var(--border-color);
+ margin-bottom: 40px;
+ }
+ nav ul {
+ display: flex;
+ justify-content: center;
+ list-style: none;
+ gap: 30px;
+ }
+ nav a {
+ color: var(--text-secondary);
+ text-decoration: none;
+ font-size: 14px;
+ font-weight: 500;
+ transition: color 0.3s;
+ }
+ nav a:hover { color: var(--accent-gold); }
+
+ /* Hero Section */
+ .hero {
+ text-align: center;
+ padding: 80px 0 60px;
+ }
+ .hero h1 {
+ font-size: 48px;
+ font-weight: 700;
+ margin-bottom: 16px;
+ letter-spacing: -0.02em;
+ background: linear-gradient(135deg, #fff 0%, #d4af37 100%);
+ -webkit-background-clip: text;
+ -webkit-text-fill-color: transparent;
+ }
+ .hero p {
+ font-size: 21px;
+ color: var(--text-secondary);
+ max-width: 700px;
+ margin: 0 auto;
+ font-weight: 400;
+ }
+
+ /* Comparison Grid */
+ .comparison-section {
+ margin-bottom: 80px;
+ }
+ .section-title {
+ font-size: 32px;
+ margin-bottom: 40px;
+ text-align: center;
+ color: var(--text-primary);
+ }
+ .grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+ gap: 30px;
+ }
+ .review-card {
+ background-color: var(--card-bg);
+ border-radius: 18px;
+ padding: 30px;
+ border: 1px solid var(--border-color);
+ transition: transform 0.3s ease, border-color 0.3s ease;
+ }
+ .review-card:hover {
+ transform: translateY(-5px);
+ border-color: var(--accent-gold);
+ }
+ .review-card h2 {
+ font-size: 24px;
+ margin-bottom: 12px;
+ color: var(--text-primary);
+ }
+ .review-card .location {
+ font-size: 14px;
+ color: var(--accent-gold);
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ margin-bottom: 16px;
+ display: block;
+ }
+ .review-card p {
+ font-size: 16px;
+ color: var(--text-secondary);
+ margin-bottom: 20px;
+ line-height: 1.7;
+ }
+ .review-card .rating {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ margin-bottom: 20px;
+ }
+ .stars { color: var(--accent-gold); }
+ .score { font-weight: 700; color: var(--text-primary); }
+ .features-list {
+ list-style: none;
+ margin-top: 15px;
+ border-top: 1px solid var(--border-color);
+ padding-top: 15px;
+ }
+ .features-list li {
+ font-size: 14px;
+ color: var(--text-secondary);
+ margin-bottom: 8px;
+ display: flex;
+ align-items: center;
+ }
+ .features-list li::before {
+ content: "•";
+ color: var(--accent-gold);
+ margin-right: 8px;
+ }
+
+ /* Detailed Analysis Table Style */
+ .analysis-block {
+ background: var(--card-bg);
+ padding: 40px;
+ border-radius: 18px;
+ margin-bottom: 40px;
+ }
+ .analysis-block h3 {
+ font-size: 22px;
+ margin-bottom: 20px;
+ color: var(--text-primary);
+ }
+ .analysis-block p {
+ color: var(--text-secondary);
+ margin-bottom: 15px;
+ }
+
+ /* FAQ Section */
+ .faq-section { margin-bottom: 80px; }
+ .faq-item {
+ border-bottom: 1px solid var(--border-color);
+ padding: 20px 0;
+ }
+ .faq-item h4 {
+ font-size: 18px;
+ color: var(--text-primary);
+ margin-bottom: 10px;
+ }
+ .faq-item p {
+ color: var(--text-secondary);
+ font-size: 15px;
+ }
+
+ /* CTA & Footer */
+ .cta-box {
+ text-align: center;
+ padding: 60px 20px;
+ background: linear-gradient(180deg, var(--card-bg) 0%, #000 100%);
+ border-radius: 18px;
+ margin-bottom: 40px;
+ }
+ .cta-box h2 {
+ font-size: 32px;
+ margin-bottom: 20px;
+ }
+ .cta-btn {
+ display: inline-block;
+ background-color: var(--accent-gold);
+ color: #000;
+ padding: 16px 32px;
+ border-radius: 30px;
+ font-weight: 700;
+ text-decoration: none;
+ font-size: 18px;
+ transition: opacity 0.3s;
+ }
+ .cta-btn:hover { opacity: 0.9; }
+ 
+ footer {
+ text-align: center;
+ padding: 40px 0;
+ border-top: 1px solid var(--border-color);
+ color: var(--text-secondary);
+ font-size: 12px;
+ }
+
+ @media (max-width: 768px) {
+ .hero h1 { font-size: 36px; }
+ .hero p { font-size: 18px; }
+ .grid { grid-template-columns: 1fr; }
+ .container { padding: 0 16px; }
+ }
+ </style>
+  <meta property="og:title" content="글 목록 (2/2) · gangnam-compare">
+  <meta property="og:description" content="gangnam-compare에 올라온 글 목록입니다.">
+  <meta property="og:url" content="https://magok-night-info.hardcoreroom.com/posts-2.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+ <h1>강서 유흥 비교: 기준을 다시 세우다</h1>
+ <p>공항동과 마곡나루를 아우르는 강서구의 유흥 생태계를 객관적 데이터로 분석합니다.<br>허위 과장 광고를 배제하고, 실제 서비스 퀄리티와 가격 경쟁력을 평가합니다.</p>
+ </header>
+    <main>
+      <h1>글 목록</h1>
+      <p>전체 33개 · 2/2 페이지</p>
+      <ul class="post-list">
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0078.html">강서 유흥 비교 분석으로 확인하는 공덕 셔츠룸 추천정보</a>
+        <p class="post-item__summary">강서 유흥 비교 데이터를 검토하다 보면 지역별로 특화된 서비스 형태를 접하게 됩니다. 특히 업무 중심지인 공덕 인근은 직장인들의 수요가 많아 선택지가 다양한 편입니다. 올바른 공덕 셔츠룸 추천정보를</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0079.html">강서 유흥 비교 과정에서 흔히 실수하는 연남 유흥 추천정보</a>
+        <p class="post-item__summary">강서 유흥 비교 정보를 찾다 보면 연남 지역의 다채로운 장소들이 눈에 띄곤 합니다. 하지만 많은 이용자가 적절한 예약 절차를 무시하고 섣불리 행동하다가 의도치 않은 상황을 겪곤 합니다. 실패하는 지</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0080.html">강서 유흥 비교 체크리스트를 통한 마곡 가라오케 추천정보</a>
+        <p class="post-item__summary">강서 유흥 비교 자료를 정리할 때 위치와 접근성은 이용 편의를 결정짓는 매우 중요한 요소입니다. 마곡 지역은 신흥 상권이 발달하여 접근성이 좋은 곳이 많지만, 사전에 확인해야 할 체크리스트가 존재합</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0081.html">강서 유흥 비교 분석을 통한 마곡 유흥 추천정보 확인하기</a>
+        <p class="post-item__summary">오랜만에 만난 지인들과 마곡의 밤거리를 걷다 보면 어디를 방문해야 할지 고민되는 순간이 찾아옵니다. 단순히 눈에 띄는 곳을 선택했다가 기대에 미치지 못하는 경험을 하거나, 예상치 못한 비용 문제로 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0082.html">강서 유흥 비교 후 선택하는 합정 노래방 추천정보와 팁</a>
+        <p class="post-item__summary">노래방은 밤이 되면 단순히 노래를 부르는 곳을 넘어 사교의 장으로 변모합니다. 흔히 시설이 화려할수록 모든 서비스가 좋을 것이라는 오해를 하지만 이는 사실과 다를 때가 많습니다. 강서 유흥 비교 자</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0083.html">강서 유흥 비교 데이터로 보는 연남 클럽 추천정보 완벽 가이드</a>
+        <p class="post-item__summary">활기찬 분위기 속에서 음악을 즐기기 위해서는 몇 가지 충족 조건이 필요합니다. 방문객의 인원 구성에 따라 적합한 클럽의 분위기도 완전히 달라지기 마련입니다. 강서 유흥 비교 통계를 참고하여 방문 전</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0084.html">강서 유흥 비교 분석을 통해 알아보는 합정 셔츠룸 추천정보</a>
+        <p class="post-item__summary">여러분은 셔츠룸을 선택할 때 가장 먼저 무엇을 확인하시나요? 많은 이들이 단순히 가격만 보고 결정하곤 하지만, 사실 업체의 운영 기준을 꼼꼼히 따져보는 것이 더욱 중요합니다. 강서 유흥 비교 흐름을</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0085.html">강서 유흥 비교 분석을 통한 공덕 가라오케 추천정보 활용법</a>
+        <p class="post-item__summary">강서 유흥 비교 데이터를 참고하는 방문객들이 공덕 지역의 업소를 찾을 때 가장 먼저 고려해야 할 것은 정보의 신뢰성 검증이다. 무분별하게 쏟아지는 광고성 글 속에서 실질적인 가라오케 운영 방식을 파</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0086.html">강서 유흥 비교 시 고려할 상수 마사지 추천정보와 가격 기준</a>
+        <p class="post-item__summary">강서 유흥 비교를 하는 분들이 인근 상수 지역으로 이동하여 마사지 업소를 찾을 때 마주하는 가장 큰 고민은 가격 체계의 투명성이다. 합리적인 소비를 위해서는 단순히 저렴한 가격에 현혹되기보다 제공되</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0087.html">강서 유흥 비교 활용한 실패 없는 망원 노래방 추천정보 예약법</a>
+        <p class="post-item__summary">강서 유흥 비교 자료를 탐색하다 보면 흔히들 하는 실수가 바로 예약 절차를 가볍게 여기는 것이다. 특히 망원 지역의 노래방을 이용할 때 제대로 된 예약 절차를 거치지 않으면 당일 원하는 시간에 룸을</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0088.html">강서 유흥 비교 기반 홍대 노래방 추천정보 확인용 체크리스트</a>
+        <p class="post-item__summary">강서 유흥 비교 결과를 바탕으로 활동 반경을 넓혀 홍대 지역 노래방을 찾을 때는 몇 가지 기준이 필요하다. 특히 홍대는 지리적 특성상 접근성이 업소 선택의 핵심 요소로 작용한다. 성공적인 방문을 위</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260731-0021.html">강서 지역 유흥 비교와 인근 주요 문화 공간의 이해</a>
+        <p class="post-item__summary">서울 강서 지역은 다양한 대중교통 노선과 상업지구가 교차하는 요충지로서 저녁 시간대 상권과 유흥 문화가 체계적으로 발달해 있습니다. 강서 유흥 비교를 진행할 때는 각 구역별 특징과 주요 방문 목적,</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260731-0033.html">강서 유흥 비교와 인근 상권 분석 가이드</a>
+        <p class="post-item__summary">강서 지역의 유흥 문화 및 관련 업종 정보는 이용자의 목적과 동선, 분위기 선호도에 따라 다양하게 형성되어 있습니다. 수많은 정보 중에서 본인에게 적합한 선택을 내리기 위해서는 주요 상권의 특징과 </p>
+      </li>
+      </ul>
+    <nav class="pager">
+      <a class="pager__link" href="posts.html">1</a>
+      <span class="pager__current">2</span>
+    </nav>
+    </main>
+  </div>
+</body>
+</html>
